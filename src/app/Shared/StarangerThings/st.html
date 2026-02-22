@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="left-panel">
+    <h1 class="title">Stranger Things</h1>
+
+   <div class="st-clock" [class.danger]="count() >= 70">
+
+  <div class="clock-face">
+    @for (n of clockNumbers; track $index) {
+  <span
+    class="number"
+    [style.transform]="'rotate(' + ($index * 30) + 'deg)'">
+    <span [style.transform]="'rotate(' + (-$index * 30) + 'deg)'">
+      {{ $index === 0 ? 12 : $index }}
+    </span>
+  </span>
+}
+
+    <div class="hour-hand"></div>
+
+    <div
+      class="minute-hand"
+      [style.transform]="'rotate(' + (count() * 3.6) + 'deg)'">
+    </div>
+
+    <div class="center-dot"></div>
+  </div>
+
+  <div class="clock-count" style="font-size:40px;">{{ count() }}</div>
+</div>
+
+
+    @if(count() == 100 || prediction()){
+      <button class="btn-danger" (click)="reset()">Reset</button>
+    }
+  </div>
+
+  <div class="center-panel">
+    <p class="story-text">
+      Predict Number Between 1 and 20 <br>
+      to stop Vecna from destroying world.<br>
+      upside down will collapse into earth <br>
+      on count of 100. you have 10 attempts<br>
+      to save world. every false attempt <br>
+      will speed up the clock
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+      <input type="text" placeholder="Number" formControlName="number" />
+      <button type="submit" [disabled]="form.invalid">Submit</button>
+    </form>
+  </div>
+
+  <div class="right-panel">
+    <h1 class="attempts-title">Attempts Remaining</h1>
+    <h1 class="attempts">{{ attempts() }}</h1>
+  </div>
+</div>
+
+@if(count() >= 100){
+  <div class="end-world">
+    <h1>World is going to end soon</h1>
+    <img src="vecna.jpg" />
+  </div>
+}
+
+@if(prediction()){
+  <div class="victory">
+    <h1>Congratulations! You Saved the World From Vecna</h1>
+    <img src="vecna.jpg" />
+    <img src="derik.jpg" />
+  </div>
+}

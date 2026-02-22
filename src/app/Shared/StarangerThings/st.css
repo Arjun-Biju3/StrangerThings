@@ -1,0 +1,442 @@
+/* Global theme */
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background: radial-gradient(circle at top, #1b0000, #000);
+  color: #f5f5f5;
+
+}
+
+/* Layout */
+.container {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px;
+  gap: 40px;
+}
+
+/* Panels */
+.left-panel,
+.center-panel,
+.right-panel {
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #8b0000;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+}
+
+/* Title */
+.title {
+  color: #ff0000;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px red, 0 0 20px darkred;
+}
+
+/* Counter */
+.count {
+  font-size: 60px;
+  color: #ff4444;
+  text-shadow: 0 0 15px red;
+}
+
+/* Story text */
+.story-text {
+  line-height: 1.6;
+  color: #ddd;
+  font-size: 14px;
+}
+
+/* Attempts */
+.attempts-title {
+  color: #ff0000;
+  text-transform: uppercase;
+}
+
+.attempts {
+  font-size: 50px;
+  color: #ff5555;
+  text-shadow: 0 0 10px red;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+input {
+  background: black;
+  border: 1px solid red;
+  padding: 10px;
+  color: white;
+  border-radius: 5px;
+  outline: none;
+}
+
+input:focus {
+  box-shadow: 0 0 10px red;
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(90deg, #8b0000, #ff0000);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  box-shadow: 0 0 15px red;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  margin-top: 15px;
+}
+
+/* End world */
+.end-world,
+.victory {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.end-world h1 {
+  color: red;
+  animation: pulse 1s infinite;
+}
+
+.victory h1 {
+  color: #00ff99;
+  text-shadow: 0 0 15px #00ff99;
+}
+
+/* Images */
+img {
+  width: 200px;
+  height: 200px;
+  margin: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 20px red;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ============================= */
+/*        VECNA CLOCK           */
+/* ============================= */
+
+.vecna-clock {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 20px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1b0000, #000);
+  box-shadow: 0 0 40px rgba(255, 0, 0, 0.7);
+  transition: all 0.4s ease;
+}
+
+/* Outer ring */
+.clock-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid darkred;
+  box-shadow: inset 0 0 25px red;
+}
+
+/* Face */
+.clock-face {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000, #120000);
+}
+
+/* Hour ticks */
+.tick {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  background: red;
+  transform-origin: center 95px;
+}
+
+/* Hand */
+.clock-hand {
+  position: absolute;
+  width: 4px;
+  height: 80px;
+  background: red;
+  top: 35px;
+  left: 50%;
+  transform-origin: bottom center;
+  transition: transform 0.3s linear;
+  box-shadow: 0 0 15px red;
+}
+
+/* Center eye */
+.clock-center {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: red;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px red;
+}
+
+/* Count below clock */
+.clock-count {
+  position: absolute;
+  bottom: -45px;
+  width: 100%;
+  text-align: center;
+  font-size: 32px;
+  color: #ff4444;
+  text-shadow: 0 0 15px red;
+}
+
+/* Danger Mode */
+.vecna-clock.danger {
+  animation: pulse 0.6s infinite;
+  box-shadow: 0 0 70px red;
+}
+/* ============================= */
+/*  STRANGER THINGS CLOCK       */
+/* ============================= */
+
+.st-clock {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 20px auto;
+  border-radius: 50%;
+  background: #2b1a12;
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(255, 0, 0, 0.4);
+  transition: all 0.4s ease;
+}
+
+/* Clock face */
+.clock-face {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f3e5c4, #cbb38a);
+  border: 4px solid #3a1f14;
+}
+
+/* Numbers */
+.number {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: center 95px;
+  font-family: 'Times New Roman', serif;
+  font-size: 16px;
+  color: #3a1f14;
+}
+
+/* Hands */
+.hour-hand {
+  position: absolute;
+  width: 6px;
+  height: 55px;
+  background: #3a1f14;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+}
+
+.minute-hand {
+  position: absolute;
+  width: 4px;
+  height: 80px;
+  background: #000;
+  top: 30px;
+  left: 50%;
+  transform-origin: bottom center;
+  transition: transform 0.4s ease-in-out;
+}
+
+/* Center */
+.center-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #000;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Digital count */
+.clock-count {
+  position: absolute;
+  bottom: -45px;
+  width: 100%;
+  text-align: center;
+  font-size: 28px;
+  color: #ff4444;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px red;
+}
+
+/* Danger mode */
+.st-clock.danger {
+  animation: pulse 0.7s infinite;
+  box-shadow: 0 0 50px red;
+}
+/* ============================= */
+/*        RESPONSIVE DESIGN      */
+/* ============================= */
+
+/* ---------- Large tablets & small laptops ---------- */
+@media (max-width: 1200px) {
+  .container {
+    gap: 20px;
+    padding: 30px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .attempts {
+    font-size: 40px;
+  }
+}
+
+/* ---------- Tablets (portrait & landscape) ---------- */
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .left-panel,
+  .center-panel,
+  .right-panel {
+    width: 90%;
+    max-width: 500px;
+  }
+
+  .story-text {
+    text-align: center;
+    font-size: 15px;
+  }
+
+  .form {
+    align-items: center;
+  }
+
+  input,
+  button {
+    width: 100%;
+  }
+}
+
+/* ---------- Mobile devices ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .title {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .attempts-title {
+    font-size: 18px;
+    text-align: center;
+  }
+
+  .attempts {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  /* Clock resize */
+  .st-clock {
+    width: 180px;
+    height: 180px;
+  }
+
+  .clock-face {
+    inset: 10px;
+  }
+
+  .number {
+    font-size: 12px;
+    transform-origin: center 75px;
+  }
+
+  .hour-hand {
+    height: 45px;
+    top: 45px;
+  }
+
+  .minute-hand {
+    height: 65px;
+    top: 28px;
+  }
+
+  .clock-count {
+    font-size: 22px;
+    bottom: -35px;
+  }
+
+  /* Images */
+  img {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 400px) {
+  .st-clock {
+    width: 160px;
+    height: 160px;
+  }
+
+  .clock-count {
+    font-size: 20px;
+  }
+
+  .story-text {
+    font-size: 13px;
+  }
+}
