@@ -1,5 +1,6 @@
 import { Component, signal } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import Swal from 'sweetalert2';
 
 @Component({
     standalone:true,
@@ -70,7 +71,8 @@ export class StrangerThings{
             this.count.update(c=>c+1);
         }
         if(this.count() >= 100){
-            this.run.set(false)
+            this.run.set(false);
+            this.showEndWorldAlert();
         }
     }
 
@@ -87,7 +89,8 @@ export class StrangerThings{
             if(enteredNumber === this.randomNumber()){
             this.run.set(false)
             this.attempts.update(c=>c-1);
-            this.prediction.set(true)
+            this.prediction.set(true);
+              this.showVictoryAlert(); 
             }
             else{
                 this.attempts.update(c=>c-1);
@@ -95,5 +98,35 @@ export class StrangerThings{
             }
         }
 
+    }
+    showEndWorldAlert() {
+        Swal.fire({
+        title: 'World is Going to End Soon!',
+        //text: 'Vecna is destroying the world...',
+        imageUrl: 'vecna.jpg',
+        imageWidth: 200,
+        confirmButtonText: 'Retry',
+        background: '#000',
+        color: '#ff4444',
+        confirmButtonColor: '#8b0000',
+        allowOutsideClick: false
+    }).then(() => {
+        this.reset();
+    });
+    }
+    showVictoryAlert() {
+    Swal.fire({
+        title: '🎉 Congratulations! You Saved the World From Vecna',
+        //text: 'Congratulations! You Saved the World From Vecna',
+        imageUrl: 'derik.jpg',
+        imageWidth: 200,
+        confirmButtonText: 'Play Again',
+        background: '#000',
+        color: '#00ff99',
+        confirmButtonColor: '#00aa66',
+        allowOutsideClick: false
+    }).then(() => {
+        this.reset();
+    });
     }
 }

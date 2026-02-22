@@ -445,3 +445,7 @@ img {
     padding-top: calc(env(safe-area-inset-top) + 30px);
   }
 }
+.swal2-popup {
+  border-radius: 14px !important;
+  font-size: 15px !important;
+}
