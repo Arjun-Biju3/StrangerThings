@@ -440,3 +440,8 @@ img {
     font-size: 13px;
   }
 }
+@media (max-width: 600px) {
+  .container {
+    padding-top: calc(env(safe-area-inset-top) + 30px);
+  }
+}
